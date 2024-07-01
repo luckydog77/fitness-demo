@@ -9,7 +9,7 @@
                     </div>
                     <div class="swipe_text">记录</div>
                 </van-swipe-item>
-                <van-swipe-item>
+                <van-swipe-item @click="goUrl('/trainingProgram')">
                     <div class="icon_wrap icon2">
                         <van-icon class="icon_font" class-prefix="iconfont" name="AIjianshen" />
                     </div>
