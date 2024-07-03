@@ -21,10 +21,11 @@
                     <div class="ocrloader">
                         <em></em>
                         <div>
+                            <img :src="imgSrc" alt="" srcset="" style="height: 100%;object-fit: cover;">
                         </div>
                         <span></span>
                     </div>
-                    <span style="z-index: 9;text-shadow: 0 5px 10px #000;color: #f00;">请将身体置于框线范围内</span>
+                    <span style="z-index: 9;text-shadow: 0 5px 10px #000;color: #f00;background:rgba(0,0,0,0.7);">请将身体置于框线范围内</span>
                 </div>
             </div>
             <div class="b_item infoDiv">
@@ -68,10 +69,19 @@
                 id: "",
                 showResult: false,
                 result: false,
+                imgSrc: "",
+                wsUrl: "ws://192.168.10.17:12000/ws",//ws://192.168.10.54:12000/ws
+                websocket: null,
             };
+        },
+        beforeDestroy() {
+            if (this.websocket != null) {
+                this.websocket.close();
+            }
         },
         mounted() {
             const self = this;
+            self.websocketInit();
         },
         methods: {
             goUrl(url, query) {
@@ -83,6 +93,38 @@
                 } else {
                     this.$router.push(url);
                 }
+            },
+            websocketInit() {
+                //初始化weosocket
+                this.websocket = new WebSocket(this.wsUrl);
+                this.websocket.onopen = this.websocketOnOpen;
+                this.websocket.onerror = this.websocketOnError;
+                this.websocket.onmessage = this.websocketOnMessage;
+                this.websocket.onclose = this.websocketClose;
+            },
+            websocketOnOpen() { //开启连接
+                console.log("connection open");
+                var self = this;
+                // self.websocketSend(self.key);
+            },
+            websocketOnError(e) { //错误
+                console.log("connection Error");
+            },
+            websocketOnMessage(e) { //数据接收
+                // let eData = e.data.replace(NaN, '"NaN"')
+                // sessionStorage.setItem("wsData", eData)
+                this.imgSrc = this.blobToBase64(e.data)
+            },
+            websocketSend(params) { //数据发送
+                this.websocket.send(params);
+            },
+            websocketClose() { //关闭
+                console.log("connection closed");
+            },
+            //Blob转为图片
+            blobToBase64(blob) {
+                const url = URL.createObjectURL(blob);
+                return url;
             },
         },
         created() {
@@ -104,8 +146,8 @@
         border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
         left: 50%;
         top: 50%;
-        margin-top:-250px;
-        margin-left:-250px;
+        margin-top: -250px;
+        margin-left: -250px;
         opacity: .5;
     }
 
