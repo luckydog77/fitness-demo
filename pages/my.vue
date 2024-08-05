@@ -1,14 +1,14 @@
 <template>
-  <div class="container uCenter">
-    <div class="uCenter_hdbg">
+  <div class="bgColor uCenter">
+    <!-- <div class="uCenter_hdbg">
       <div class="photo">
         <van-image round fit="cover" width="70" height="70" src="/images/userPhoto.jpg" />
       </div>
       <div class="name">{{name}}</div>
-    </div>
+    </div> -->
     <!-- 菜单列表 -->
     <van-cell-group>
-      <van-cell title="帮助与反馈" is-link to="/help" />
+      <van-cell title="帮助与反馈" is-link />
       <van-cell title="版本更新" value="当前1.0版，已最新" />
       <van-cell title="退出登录" is-link @click="show=true" />
     </van-cell-group>
@@ -20,7 +20,6 @@
 
 <script>
   export default {
-    layout: "index",
     data() {
       return {
         name: '',
@@ -89,6 +88,17 @@
       margin-top: 15px;
       font-size: 14px;
       text-shadow: 1px 1px 3px #000;
+    }
+
+    .van-cell-group {
+      background-color: #262d3a;
+    }
+
+    .van-cell {
+      background-color: #262d3a;
+      color: #fff;
+      font-size: 18px;
+      line-height: 36px;
     }
 
     .van-cell__left-icon {

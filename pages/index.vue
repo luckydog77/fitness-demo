@@ -15,13 +15,13 @@
                     </div>
                     <div class="swipe_text">训练</div>
                 </van-swipe-item>
-                <van-swipe-item>
+                <van-swipe-item @click="goUrl('/setUp')">
                     <div class="icon_wrap icon3">
                         <van-icon class="icon_font" class-prefix="iconfont" name="shezhi" />
                     </div>
                     <div class="swipe_text">设置</div>
                 </van-swipe-item>
-                <van-swipe-item>
+                <van-swipe-item @click="goUrl('/my')">
                     <div class="icon_wrap icon1">
                         <van-icon class="icon_font" class-prefix="iconfont" name="wode" />
                     </div>
