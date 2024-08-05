@@ -21,11 +21,13 @@
                     <div class="ocrloader">
                         <em></em>
                         <div>
-                            <img :src="imgSrc" alt="" srcset="" style="height: 100%;object-fit: cover;">
+                            <trainingVideo></trainingVideo>
+                            <!-- <img :src="imgSrc" alt="" srcset="" style="height: 100%;object-fit: cover;"> -->
                         </div>
                         <span></span>
                     </div>
-                    <span style="z-index: 9;text-shadow: 0 5px 10px #000;color: #f00;background:rgba(0,0,0,0.7);">请将身体置于框线范围内</span>
+                    <span
+                        style="z-index: 9;text-shadow: 0 5px 10px #000;color: #f00;background:rgba(0,0,0,0.7);">请将身体置于框线范围内</span>
                 </div>
             </div>
             <div class="b_item infoDiv">
@@ -39,7 +41,6 @@
                 </div>
             </div>
         </div>
-
         <van-popup v-model="showResult" :style="{ width:'50%' }">
             <div class="resultDiv">
                 <div v-if="result" class="infoDiv" style="line-height: 40px;">
@@ -63,14 +64,23 @@
 </template>
 
 <script>
+    import trainingVideo from "./trainingVideo.vue";
     export default {
+        head() {
+            return {
+                title: "训练"
+            }
+        },
+        components: {
+            trainingVideo
+        },
         data() {
             return {
                 id: "",
                 showResult: false,
                 result: false,
                 imgSrc: "",
-                wsUrl: "ws://192.168.10.17:12000/ws",//ws://192.168.10.54:12000/ws
+                wsUrl: "ws://192.168.10.17:12000/ws",
                 websocket: null,
             };
         },
@@ -81,7 +91,7 @@
         },
         mounted() {
             const self = this;
-            self.websocketInit();
+            // self.websocketInit();
         },
         methods: {
             goUrl(url, query) {
@@ -258,6 +268,7 @@
         }
 
     }
+
 
 
     @keyframes animatedgradient {
